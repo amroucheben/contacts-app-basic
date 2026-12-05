@@ -22,7 +22,7 @@ A simple, reliable command-line contact manager built with Python.
 - Built-in modules: `json`, `shutil`
 
 ##  Getting Started
-python "project_contact_json.python"
+python "project_contact_json.py"
 ### Prerequisites
 
 - Python 3.7 or higher installed on your system
@@ -30,7 +30,7 @@ python "project_contact_json.python"
 ### Run the application
 
 ```bash
-python "project_contact_json.python"
+python "project_contact_json.py"
 
 ### Once launched, you'll see the following menu:
 
