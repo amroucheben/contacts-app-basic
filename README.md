@@ -1,6 +1,6 @@
 
 
-# 📇 Contact Management System
+#  Contact Management System
 
 A simple, reliable command-line contact manager built with Python.
 
