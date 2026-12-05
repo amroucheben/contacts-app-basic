@@ -1,0 +1,90 @@
+import csv
+import os
+
+def add_contact(user_name,user_phone,user_sity):
+    
+   
+    with open("contactsT.csv", "a", newline="", encoding="utf-8") as f:
+        fields=["name", "phone","city"]
+        writer= csv.DictWriter(f, fieldnames=fields)
+        if not os.path.exists("contactsT.csv") or os.path.getsize("contactsT.csv") ==0:
+            writer.writeheader()
+        writer.writerow({"name": user_name, "phone": user_phone, "city": user_sity})    
+    
+def load_contacts():
+    all_contacts = []       
+           
+    
+    with open("contactsT.csv", "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for line in reader:
+            all_contacts.append(line)     
+    return all_contacts 
+    # الآن all_contacts = قائمة قواميس
+def show_contact():   
+    contacts=load_contacts()
+    for i, contact in enumerate(contacts, start=1):
+        print(f"{i}. {contact['name']} | {contact['phone']} | {contact['city']}")
+    
+     
+    
+    
+def find_contact(contacts, find_name):  
+     
+    
+    for contact in contacts:
+        
+        if find_name==contact["name"]:
+            
+            print(f"name: {contact['name']}")
+            print(f"phone: {contact['phone']}")
+            print(f"city: {contact['city']}")
+            
+            return contact
+            
+        
+    print(f"'{find_name}' not found in contacts")
+    return None        
+            
+      
+        
+    
+                
+                
+while True :  
+    print("-----------Menu-----------")   
+    print("1-Add contact")
+    print("2-show contact")
+    print("3-find a contect")
+    print("0-Quit the program")
+    print("--------------------------")
+
+    chois=input("chose a option (take a number) :")
+
+    if chois == "1":
+        user_name=input("what is the name? : ")
+        user_phone=input("Enter the number: ")
+        user_sity=input("Enter yor city : ")  
+        add_contact(user_name,user_phone,user_sity)    
+    elif chois =="2":
+        show_contact()
+    elif chois == "3":
+       
+        find_name=input("Enter the name: ")    
+        contacts=load_contacts()
+        find_contact(contacts, find_name)    
+        
+    elif chois =="0" :
+        print("Good bay ")
+        break
+        
+    else:
+        print("Invalid chois! ")    
+
+              
+
+    
+            
+
+        
+
